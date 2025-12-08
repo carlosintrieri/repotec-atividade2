@@ -102,7 +102,7 @@ npm install
 mkdir -p dados
 
 # 4. Executar
-npm start
+npm run dev
 ```
 
 > **Dica:** Os arquivos `package.json` e `tsconfig.json` já estão incluídos no pacote. Basta copiá-los para a raiz do projeto!
