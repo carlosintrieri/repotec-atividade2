@@ -11,9 +11,9 @@ export default class CadastrarClienteDependente extends Processo {
         super();
 
 
-        // Verificar se o titular é válido
+        // Verificar se o titular Ã© vÃ¡lido
         if (!titular) {
-            throw new Error("Titular inválido fornecido ao construtor de CadastrarClienteDependente");
+            throw new Error("Titular invÃ¡lido fornecido ao construtor de CadastrarClienteDependente");
         }
 
         this.titular = titular;
@@ -30,19 +30,19 @@ export default class CadastrarClienteDependente extends Processo {
         try {
             console.clear();
             console.log('==============================================');
-            console.log('|       SISTEMA DE GESTÃO DE CLIENTES       |');
+            console.log('|       SISTEMA DE GESTÃƒO DE CLIENTES       |');
             console.log('|         CADASTRO DE DEPENDENTE            |');
             console.log('==============================================');
             console.log(`Titular: ${this.titular.Nome}`);
             console.log('==============================================');
 
-            // Verificar novamente se o titular é válido
+            // Verificar novamente se o titular Ã© vÃ¡lido
             if (!this.titular) {
-                console.log('Erro crítico: Titular não informado.');
+                console.log('Erro crÃ­tico: Titular nÃ£o informado.');
                 return;
             }
 
-            // Cadastro de dados básicos
+            // Cadastro de dados bÃ¡sicos
             console.log("\nDados pessoais do dependente:");
             let nome = this.entrada.receberTexto('Nome completo do dependente:');
             let apelido = this.entrada.receberTexto('Apelido do dependente:');
@@ -54,7 +54,7 @@ export default class CadastrarClienteDependente extends Processo {
             let dependente = new Cliente(nome, apelido, dataNascimento);
 
 
-            // Garantir que os arrays necessários existam
+            // Garantir que os arrays necessÃ¡rios existam
             if (!dependente.Documentos) {
 
                 dependente.Documentos = [];
@@ -64,18 +64,18 @@ export default class CadastrarClienteDependente extends Processo {
                 dependente.Telefones = [];
             }
 
-            // Endereço - pergunta se quer usar o mesmo do titular
-            console.log('\nEndereço do dependente:');
-            console.log('1 - Utilizar o mesmo endereço do titular');
-            console.log('2 - Cadastrar novo endereço');
-            let opcaoEndereco = this.entrada.receberNumero('Escolha uma opção:');
+            // EndereÃ§o - pergunta se quer usar o mesmo do titular
+            console.log('\nEndereÃ§o do dependente:');
+            console.log('1 - Utilizar o mesmo endereÃ§o do titular');
+            console.log('2 - Cadastrar novo endereÃ§o');
+            let opcaoEndereco = this.entrada.receberNumero('Escolha uma opÃ§Ã£o:');
 
             if (opcaoEndereco === 1 && this.titular.Endereco) {
 
                 dependente.Endereco = this.titular.Endereco;
-                console.log('Endereço do titular copiado para o dependente.');
+                console.log('EndereÃ§o do titular copiado para o dependente.');
             } else {
-                console.log('\nCadastrando novo endereço para o dependente:');
+                console.log('\nCadastrando novo endereÃ§o para o dependente:');
                 this.processo = new CadastroEnderecoTitular(dependente);
                 this.processo.processar();
             }
@@ -100,23 +100,23 @@ export default class CadastrarClienteDependente extends Processo {
             let idDependente = this.titular.Dependentes.length;
 
             console.log(`\n==============================================`);
-            console.log(`|      CADASTRO DE DEPENDENTE CONCLUÍDO      |`);
+            console.log(`|      CADASTRO DE DEPENDENTE CONCLUÃDO      |`);
             console.log(`==============================================`);
             console.log(`ID do dependente: ${idDependente}`);
             console.log(`Nome: ${nome}`);
             console.log(`Apelido: ${apelido}`);
             console.log(`Data de nascimento: ${this.formatarData(dataNascimento)}`);
-            console.log(`Vínculo: Dependente de ${this.titular.Nome}`);
+            console.log(`VÃ­nculo: Dependente de ${this.titular.Nome}`);
             console.log(`Total de documentos: ${dependente.Documentos.length}`);
             console.log(`Total de telefones: ${dependente.Telefones.length}`);
             console.log(`==============================================\n`);
 
-            // Pequena pausa para o usuário ler a mensagem
+            // Pequena pausa para o usuÃ¡rio ler a mensagem
             console.log('Pressione ENTER para continuar...');
             this.entrada.receberTexto('');
 
         } catch (error) {
-            console.log("\n==== ERRO CRÍTICO NO CADASTRO DE DEPENDENTE ====");
+            console.log("\n==== ERRO CRÃTICO NO CADASTRO DE DEPENDENTE ====");
             console.log(error);
             console.log("Por favor entre em contato com o suporte.");
             console.log("================================================\n");
@@ -124,7 +124,7 @@ export default class CadastrarClienteDependente extends Processo {
     }
 
     private formatarData(data: Date): string {
-        if (!data) return "Data não disponível";
+        if (!data) return "Data não disponÃ­vel";
 
         try {
             const dia = String(data.getDate()).padStart(2, '0');
@@ -133,9 +133,7 @@ export default class CadastrarClienteDependente extends Processo {
 
             return `${dia}/${mes}/${ano}`;
         } catch (erro) {
-            return "Data inválida";
+            return "Data invÃ¡lida";
         }
     }
 }
-
-

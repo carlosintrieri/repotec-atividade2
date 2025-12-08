@@ -1,7 +1,14 @@
 {
+  "name": "atlantis-carlos-atvii",
+  "version": "1.0.0",
+  "scripts": {
+    "dev": "ts-node src/ts/app/app.ts",
+    "build": "tsc",
+    "start": "node dist/ts/app/app.js"
+  },
   "devDependencies": {
-    "@types/node": "*",
-    "ts-node": "*",
-    "typescript": "*"
+    "@types/node": "^22.0.0",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.6.3"
   }
 }
