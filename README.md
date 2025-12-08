@@ -831,19 +831,6 @@ O sistema salva todos os dados em `dados/atlantis-data.json`:
    - Recria objeto Hospedagem
    - Restaura datas e estado
 
-### **Auto-Save**
-
-O sistema salva automaticamente após:
-- ✅ Cadastro de cliente titular
-- ✅ Cadastro de cliente dependente
-- ✅ Cadastro de acomodação
-- ✅ Check-in (nova hospedagem)
-- ✅ Check-out
-- ✅ Modificação de titular
-- ✅ Modificação de dependente
-- ✅ Remoção de titular
-- ✅ Remoção de dependente
-
 ---
 
 ## 🎓 Conceitos de Programação Aplicados
