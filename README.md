@@ -1071,7 +1071,7 @@ Atlantis-ATVIII/
 
 O Sistema Atlantis Resort & Hotel representa uma aplicação completa de gestão hoteleira, implementando as melhores práticas de programação orientada a objetos e padrões de projeto. O sistema é totalmente funcional, com persistência de dados, validações robustas e interface de usuário intuitiva via terminal.
 
-**Desenvolvido com dedicação para a disciplina de Técnicas de Programação** 🎓
+**Desenvolvido com dedicação para a disciplina de Técnicas de Programação II** 🎓
 
 ---
 
